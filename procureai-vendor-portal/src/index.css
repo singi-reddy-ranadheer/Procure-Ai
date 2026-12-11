@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f8fafc;
+  --color-on-background: #102a43;
+  --color-surface: #f8fafc;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f8fb;
+  --color-surface-container: #eef3f8;
+  --color-surface-container-high: #e7edf4;
+  --color-surface-container-highest: #dde6ef;
+  --color-surface-muted: #f3f6fa;
+  --color-on-surface: #102a43;
+  --color-on-surface-variant: #526273;
+  --color-border-subtle: #dbe3ec;
+  --color-primary: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #102a43;
+  --color-status-pass: #15803d;
+  --color-status-fail: #b91c1c;
+  --color-status-review: #b45309;
+  --color-status-info: #1d4ed8;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Hanken Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  :root {
+    --procure-canvas: #f8fafc;
+    --procure-surface: #ffffff;
+    --procure-muted: #f3f6fa;
+    --procure-border: #dbe3ec;
+    --procure-ink: #102a43;
+    --procure-ink-muted: #526273;
+    --procure-primary: #1d4ed8;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--procure-canvas);
+    color: var(--procure-ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Keep the existing role-specific views intact while giving both portals the
+   same ProcureAI surface, ink, border, and control language. */
+.vendor-app {
+  background-color: var(--procure-canvas);
+  color: var(--procure-ink);
+}
+
+.vendor-app h1,
+.vendor-app h2,
+.vendor-app h3,
+.vendor-app h4,
+.vendor-app h5,
+.vendor-app h6 {
+  font-family: 'Hanken Grotesk', sans-serif;
+}
+
+.vendor-app .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.vendor-app .bg-white {
+  background-color: var(--procure-surface) !important;
+}
+
+.vendor-app .bg-slate-50 {
+  background-color: var(--procure-muted) !important;
+}
+
+.vendor-app .bg-slate-100 {
+  background-color: #edf2f7 !important;
+}
+
+.vendor-app .bg-slate-200 {
+  background-color: #e3eaf2 !important;
+}
+
+.vendor-app .bg-slate-900 {
+  background-color: var(--procure-ink) !important;
+}
+
+.vendor-app .text-slate-950,
+.vendor-app .text-slate-900,
+.vendor-app .text-slate-800 {
+  color: var(--procure-ink) !important;
+}
+
+.vendor-app .text-slate-700,
+.vendor-app .text-slate-600 {
+  color: #344b63 !important;
+}
+
+.vendor-app .text-slate-500,
+.vendor-app .text-slate-400 {
+  color: var(--procure-ink-muted) !important;
+}
+
+.vendor-app .border-slate-100,
+.vendor-app .border-slate-200,
+.vendor-app .border-slate-300 {
+  border-color: var(--procure-border) !important;
+}
+
+.vendor-app .border-slate-800 {
+  border-color: #1e3a56 !important;
+}
+
+.vendor-app .bg-blue-50 {
+  background-color: #eff6ff !important;
+}
+
+.vendor-app .bg-blue-100 {
+  background-color: #dbeafe !important;
+}
+
+.vendor-app .bg-blue-600 {
+  background-color: var(--procure-primary) !important;
+}
+
+.vendor-app .text-blue-600,
+.vendor-app .text-blue-700 {
+  color: var(--procure-primary) !important;
+}
+
+.vendor-app .border-blue-100,
+.vendor-app .border-blue-200 {
+  border-color: #bfdbfe !important;
+}
+
+.vendor-app .rounded-xl {
+  border-radius: 0.625rem !important;
+}
+
+.vendor-app .rounded-2xl {
+  border-radius: 0.75rem !important;
+}
+
+.vendor-app input:not([type='checkbox']):not([type='radio']):not([type='file']),
+.vendor-app select,
+.vendor-app textarea {
+  border-radius: 0.5rem;
+}
+
+/* Custom scrollbars for dense compliance matrix and viewers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe-area padding for the mobile bottom navigation on notch/home-indicator devices. */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}

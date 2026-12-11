@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color: #12212b; background: #f5f4ef; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f5f4ef; }
+button, input { font: inherit; }
+.grid-lines { background-image: linear-gradient(#d9d8d0 1px, transparent 1px), linear-gradient(90deg, #d9d8d0 1px, transparent 1px); background-size: 32px 32px; }

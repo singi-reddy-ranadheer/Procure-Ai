@@ -1,0 +1,6 @@
+{
+  "name": "ProcureAI Vendor Portal",
+  "description": "Evidence-first government procurement compliance and bid preparation portal for MSMEs and vendors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #f8fafc;
+  --color-surface-dim: #d8e0ea;
+  --color-surface-bright: #ffffff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f8fb;
+  --color-surface-container: #eef3f8;
+  --color-surface-container-high: #e7edf4;
+  --color-surface-container-highest: #dde6ef;
+  --color-on-surface: #102a43;
+  --color-on-surface-variant: #526273;
+  --color-inverse-surface: #102a43;
+  --color-inverse-on-surface: #f6f9fc;
+  --color-outline: #708196;
+  --color-outline-variant: #c8d3df;
+  --color-surface-tint: #1d4ed8;
+  --color-primary: #1d4ed8;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #102a43;
+  --color-on-primary-container: #dbeafe;
+  --color-inverse-primary: #93c5fd;
+  --color-secondary: #47647f;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #dbeafe;
+  --color-on-secondary-container: #1e3a5f;
+  --color-tertiary: #0f766e;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ccfbf1;
+  --color-on-tertiary-container: #134e4a;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+  --color-background: #f8fafc;
+  --color-on-background: #102a43;
+  --color-surface-variant: #e8eef5;
+  --color-primary-fixed-dim: #93c5fd;
+  --color-status-pass: #15803D;
+  --color-status-fail: #B91C1C;
+  --color-status-review: #B45309;
+  --color-status-info: #1D4ED8;
+  --color-surface-muted: #F3F6FA;
+  --color-border-subtle: #DBE3EC;
+
+  --font-page-title: 'Hanken Grotesk', sans-serif;
+  --font-section-title: 'Hanken Grotesk', sans-serif;
+  --font-body-md: 'Inter', sans-serif;
+  --font-body-sm: 'Inter', sans-serif;
+  --font-data-tabular: 'Inter', sans-serif;
+  --font-metadata: 'Inter', sans-serif;
+  --font-label-caps: 'Inter', sans-serif;
+  --font-code-evidence: 'JetBrains Mono', monospace;
+
+  --spacing-table-cell-x: 0.75rem;
+  --spacing-table-cell-y: 0.5rem;
+  --spacing-panel-gap: 1px;
+  --spacing-stack-tight: 0.25rem;
+  --spacing-stack-default: 1rem;
+  --spacing-container-padding: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-surface font-body-md antialiased;
+  }
+}
+
+@layer utilities {
+  .text-page-title {
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+  }
+  .text-section-title {
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .text-body-sm {
+    font-size: 13px;
+    line-height: 18px;
+  }
+  .text-data-tabular {
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .text-metadata {
+    font-size: 12px;
+    line-height: 16px;
+  }
+  .text-label-caps {
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .text-code-evidence {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: var(--color-surface-container);
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--color-outline-variant);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--color-outline);
+  }
+  
+  /* Darker scrollbar for evidence viewer */
+  .evidence-scrollbar::-webkit-scrollbar-track {
+    background: #525659;
+  }
+  .evidence-scrollbar::-webkit-scrollbar-thumb {
+    background: #73777A;
+  }
+  .evidence-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #8A8D90;
+  }
+}
